@@ -1,20 +1,14 @@
 # KAN-D-IV-LATE
 
-Research code and manuscript materials for the paper  
-**“Rethinking Distributional IVs: KAN-Powered D-IV-LATE & Model Choice.”**
+Research code and manuscript materials for
+**[Model Risk in Machine-Learning Distributional IV Estimation](https://arxiv.org/abs/2506.12765)**.
 
-## Current Status
-
-Status: submitted to Journal of Statistical Computation and Simulation.
-
-This repository has been rationalised into one reviewer-usable path.
+## Replication materials
 
 - The importable package is [`src/kan_d_iv_late/`](./src/kan_d_iv_late).
-- The active research code path is [`kan-d-iv-late/`](./kan-d-iv-late).
-- Historical duplicate trees live under `legacy/` and are not the canonical execution path.
-- Publication planning and execution state live under [`.planning/`](./.planning).
-- Corrected paper-facing evidence is stored under
-  `kan-d-iv-late/results/corrected_2026_06_06/`.
+- The [command-line scripts and input data](./kan-d-iv-late) include the
+  [401(k) extract](./kan-d-iv-late/data/pension.csv).
+- The [manuscript source](./paper/main.tex) and [PDF](./paper/main.pdf) are in `paper/`.
 
 ## Active Layout
 
@@ -22,9 +16,7 @@ This repository has been rationalised into one reviewer-usable path.
 .
 ├── src/kan_d_iv_late/      # Importable Python package
 ├── kan-d-iv-late/          # CLI wrappers, data, and results path
-├── .planning/              # GSD-style publication planning workspace
-├── paper/                  # Paper draft and compiled PDF
-└── legacy/                 # Archived duplicate project trees (after rationalisation)
+└── paper/                  # Paper draft and compiled PDF
 ```
 
 ## Why The Repo Is Being Reorganised
@@ -82,13 +74,12 @@ Current test gate:
 pytest -q tests
 ```
 
-## Current Caveat
+## Replication scope
 
-The importable package is now the active implementation surface. The
-`kan-d-iv-late/` directory remains the canonical data/results and CLI-wrapper
-location. The main numerical evidence has been regenerated under the corrected
-score path; outstanding publication work is now robustness/calibration and
-final submission polish, not another score correction.
+The June 2026 preprint uses the [reduced-form orthogonal score](./src/kan_d_iv_late/dlate_score.py).
+The corrected results directory above is local and excluded from Git.
+Earlier results elsewhere in the repository may use a different score and
+should not be used to reproduce the preprint tables.
 
 Do not rerun the full evidence suite casually. The corrected Phase 5 run took
 approximately 12 hours, and future evidence refreshes should be deliberate.
